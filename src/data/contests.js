@@ -3,7 +3,7 @@ export const contestData = [
     id: 'arrays-2026-12-24',
     title: 'Contest: Arrays',
     date: 'Dec 24, 2026',
-    platform: 'Scaler',
+    platform: 'Online',
     score: '4 / 4',
     totalTime: '90 mins',
     mode: 'Practice',

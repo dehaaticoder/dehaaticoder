@@ -84,6 +84,12 @@ export default function Navbar() {
             Resources
           </Link>
           <Link
+            to="/dehaaticoder/contests"
+            className={`transition ${pathname.startsWith('/dehaaticoder/contests') ? 'text-green-600 font-semibold' : 'hover:text-green-600'}`}
+          >
+            Contests
+          </Link>
+          <Link
             to="/dehaaticoder/"
             className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition"
           >

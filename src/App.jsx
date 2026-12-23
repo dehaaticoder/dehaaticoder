@@ -9,6 +9,7 @@ import Interviews from './pages/Interviews'
 import Practice from './pages/Practice'
 import Formulas from './pages/Formulas'
 import Resources from './pages/Resources'
+import Contests from './pages/Contests'
 import NotFound from './pages/NotFound'
 
 export default function App() {
@@ -25,6 +26,7 @@ export default function App() {
         <Route path="/dehaaticoder/practice" element={<Practice />} />
         <Route path="/dehaaticoder/formulas" element={<Formulas />} />
         <Route path="/dehaaticoder/resources" element={<Resources />} />
+        <Route path="/dehaaticoder/contests" element={<Contests />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>

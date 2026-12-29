@@ -11,7 +11,6 @@
     --amber: #b45309; --amber-bg: #fdf1d3;
     --blue: #1d4ed8;  --blue-bg: #e3ebfd;
     --red: #b91c1c;   --red-bg: #fde8e8;
-    --teal: #0f766e;  --teal-bg: #e0f4f1;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { background: #e7e5e4; }
@@ -26,7 +25,7 @@
 
   .sheet { width: 210mm; height: 297mm; margin: 14px auto; background: var(--paper); padding: 9mm;
            box-shadow: 0 4px 24px rgba(0,0,0,.18); overflow: hidden; display: grid; gap: 3.5mm; }
-  .p1 { grid-template-rows: 19mm 62mm 72mm 72mm 1fr; }
+  .p1 { grid-template-rows: 19mm 82mm 68mm 68mm 1fr; }
   .p2 { grid-template-columns: 1fr 1fr; grid-template-rows: 9mm repeat(3, 1fr); gap: 0; padding: 8mm; }
 
   h1 { font-size: 27pt; letter-spacing: -.5px; line-height: 1; }
@@ -40,383 +39,453 @@
   .row { display: grid; gap: 3.5mm; min-height: 0; }
   .panel { border: 1pt solid var(--line); border-radius: 3mm; padding: 3mm 3.5mm; background: #fff;
            min-height: 0; overflow: hidden; }
-  .panel.g  { border-color: #9fd5b0; } .panel.g  h2 { color: var(--green); }
-  .panel.a  { border-color: #ecc97a; } .panel.a  h2 { color: var(--amber); }
-  .panel.b  { border-color: #a9bff5; } .panel.b  h2 { color: var(--blue);  }
-  .panel.r  { border-color: #f0b4b4; } .panel.r  h2 { color: var(--red);   }
-  .panel.t  { border-color: #7dd3cc; } .panel.t  h2 { color: var(--teal);  }
+  .panel.g { border-color: #9fd5b0; } .panel.g h2 { color: var(--green); }
+  .panel.a { border-color: #ecc97a; } .panel.a h2 { color: var(--amber); }
+  .panel.b { border-color: #a9bff5; } .panel.b h2 { color: var(--blue); }
+  .panel.r { border-color: #f0b4b4; } .panel.r h2 { color: var(--red); }
   svg { display: block; width: 100%; height: auto; }
 
   .rule { border-left: 3pt solid var(--green); padding: .6mm 0 .6mm 2.5mm; margin-bottom: 2mm; }
   .rule b { display: block; font-size: 10.5pt; }
-  .rule.a { border-color: var(--amber); }
-  .rule.b { border-color: var(--blue); }
+  .rule.o { border-color: var(--amber); }
   .rule.r { border-color: var(--red); }
-  .rule.t { border-color: var(--teal); }
 
   ol.steps { list-style: none; counter-reset: s; margin-top: 1.5mm; }
-  ol.steps li { counter-increment: s; position: relative; padding-left: 6.2mm; margin-bottom: 1.5mm; }
+  ol.steps li { counter-increment: s; position: relative; padding-left: 6.2mm; margin-bottom: 1.3mm; }
   ol.steps li i { color: var(--soft); font-size: 8.4pt; }
   ol.steps li::before { content: counter(s); position: absolute; left: 0; top: .2mm; width: 4.6mm; height: 4.6mm;
             border-radius: 50%; background: var(--ink); color: #fff; font-size: 7.8pt; font-weight: 700;
             display: flex; align-items: center; justify-content: center; }
+  .big { font-size: 13pt; font-weight: 800; letter-spacing: .02em; }
 
   table { width: 100%; border-collapse: collapse; }
-  td { padding: 1.15mm 0; border-bottom: .6pt solid var(--line); font-size: 9pt; }
+  td { padding: 1.15mm 0; border-bottom: .6pt solid var(--line); }
   tr:last-child td { border-bottom: 0; }
   td:last-child { text-align: right; font-weight: 700; font-family: "SF Mono", Menlo, Consolas, monospace; white-space: nowrap; }
   .hot td:last-child { color: var(--green); }
-  td:first-child { color: var(--soft); font-size: 8.2pt; padding-right: 2mm; }
 
-  .badge { display: inline-block; padding: .3mm 1.8mm; border-radius: 2mm; font-size: 7.5pt; font-weight: 700;
-           vertical-align: middle; }
-  .badge.g { background: var(--green-bg); color: var(--green); }
-  .badge.a { background: var(--amber-bg); color: var(--amber); }
-  .badge.r { background: var(--red-bg);   color: var(--red);   }
-  .badge.b { background: var(--blue-bg);  color: var(--blue);  }
+  ul.tick, ul.cross { list-style: none; }
+  ul.tick li, ul.cross li { position: relative; padding-left: 5mm; margin-bottom: 1.35mm; }
+  ul.tick li::before { content: "→"; position: absolute; left: 0; color: var(--blue); font-weight: 700; }
+  ul.cross li::before { content: "✗"; position: absolute; left: 0; color: var(--red); font-weight: 700; }
 
-  .plist { list-style: none; margin-top: 1.5mm; }
-  .plist li { display: flex; align-items: baseline; gap: 1.8mm; padding: 1mm 0;
-              border-bottom: .5pt solid var(--line); font-size: 8.6pt; }
-  .plist li:last-child { border-bottom: 0; }
-  .plist .num { font-size: 7.5pt; color: var(--soft); min-width: 4mm; }
-  .plist .ptitle { flex: 1; }
-  .plist .pattern { font-size: 7.3pt; color: var(--soft); font-style: italic; }
+  .foot { display: grid; grid-template-columns: 1.55fr 1fr; gap: 3.5mm; min-height: 0; }
+  .java { background: var(--ink); color: #d9f7e2; border-radius: 3mm; padding: 2.6mm 3.5mm; font-size: 7.3pt; line-height: 1.6; overflow: hidden; white-space: nowrap; }
+  .java em { color: #a8a29e; font-style: normal; }
+  .mantra { border: 1.6pt dashed var(--amber); border-radius: 3mm; background: var(--amber-bg); padding: 2.4mm 3.5mm;
+            display: flex; flex-direction: column; justify-content: center; }
+  .mantra b { font-size: 11pt; letter-spacing: .03em; }
+  .mantra span { font-size: 8.8pt; color: #78350f; font-style: italic; margin-top: .8mm; }
+  .cap { font-size: 8pt; color: var(--soft); margin: 1.2mm 0 .8mm; }
 
-  .cross { color: var(--red); font-weight: 700; margin-right: 1mm; }
-  .tick  { color: var(--green); font-weight: 700; margin-right: 1mm; }
+  /* page 2 cut-out cards */
+  .p2 .cuthead { grid-column: 1 / -1; font-size: 8.5pt; color: var(--soft); display: flex; justify-content: space-between; align-items: center; }
+  .card { border: 1pt dashed #a8a29e; padding: 5mm 5.5mm; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .card .no { font-size: 8pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .card h3 { font-size: 17pt; line-height: 1.1; margin: .6mm 0 2.4mm; letter-spacing: -.3px; }
+  .card p { font-size: 10pt; margin-bottom: 1.6mm; }
+  .card .mid { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .card .hook { font-size: 9pt; font-style: italic; color: #78350f; background: var(--amber-bg); border-radius: 2mm; padding: 1.6mm 2.4mm; }
+  .card code.xl { font-size: 14pt; font-weight: 700; display: block; margin-bottom: 1.2mm; }
+  .cg .no { color: var(--green); } .ca .no { color: var(--amber); } .cb .no { color: var(--blue); } .cr .no { color: var(--red); }
+  .card ol.steps li, .card ul li { font-size: 10pt; }
 
-  .p2-label { font-size: 11pt; font-weight: 800; letter-spacing: .01em;
-              grid-column: 1 / -1; border-bottom: 1.5pt solid var(--ink); padding-bottom: 2mm; }
-  .card { border: 1pt solid var(--line); border-radius: 2.5mm; padding: 2.5mm 3mm; background: #fff;
-          margin: 2mm; overflow: hidden; }
-  .card h3 { font-size: 9.5pt; font-weight: 800; margin-bottom: 1.5mm; }
-  .card .sub { font-size: 7.8pt; color: var(--soft); margin-bottom: 1.5mm; font-style: italic; }
-  .card ol { padding-left: 4mm; font-size: 8.5pt; }
-  .card ol li { margin-bottom: 1mm; }
-  .card code { font-size: 7.8pt; background: #f5f5f4; padding: .15mm .8mm; border-radius: 1mm; }
+  .seg { display: inline-flex; border: 1px solid #a8a29e; border-radius: 8px; overflow: hidden; background: #fff; }
+  .seg button { background: transparent; color: var(--soft); border-radius: 0; padding: 8px 14px; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .bar .right { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
+  html.a3 .bar { max-width: 297mm; }
+  html.a3 .p1 { zoom: 1.4142; }
+  .a3note { display: none; max-width: 210mm; margin: 18px auto 0; font-size: 13px; color: var(--soft); padding: 0 4px; }
+  html.a3 .a3note { display: block; }
 
-  /* timeline for activity selection */
-  .timeline { margin: 2mm 0 1mm; height: 7mm; position: relative; }
-  .timeline .axis { position: absolute; bottom: 0; left: 0; right: 0; height: .8pt; background: var(--ink); }
-  .job { position: absolute; bottom: 2pt; height: 5mm; border-radius: 1mm;
-         display: flex; align-items: center; justify-content: center;
-         font-size: 7pt; font-weight: 700; color: #fff; }
-  .tick-mark { position: absolute; bottom: 0; width: .8pt; height: 2.5mm; background: var(--ink); }
-  .tick-label { position: absolute; bottom: -3.5mm; font-size: 6.5pt; color: var(--soft);
-                transform: translateX(-50%); }
+  @media print {
+    html { background: #fff; }
+    .bar, .a3note { display: none !important; }
+    .sheet { margin: 0; box-shadow: none; page-break-after: always; }
+    html.a3 .p1 { page-break-after: auto; }
+    html.a3 .p2 { display: none; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  @media screen and (max-width: 820px) {
+    .sheet { transform-origin: top left; transform: scale(calc(100vw / 820px)); margin: 8px; }
+  }
 </style>
+<style id="page-size">@page { size: A4; margin: 0; }</style>
 </head>
 <body>
 
 <div class="bar">
-  <span>🏹 Greedy — Wall Poster &nbsp;·&nbsp; Dehaati Coder</span>
-  <button onclick="window.print()">🖨 Print</button>
+  <span id="hint"></span>
+  <div class="right">
+    <div class="seg" role="group" aria-label="Paper size">
+      <button type="button" data-size="a4" aria-pressed="true">A4</button>
+      <button type="button" data-size="a3" aria-pressed="false">A3</button>
+    </div>
+    <button type="button" onclick="window.print()">Print</button>
+  </div>
 </div>
 
-<!-- ═══════════════════════════════════════════════════════ PAGE 1 -->
-<div class="sheet p1">
+<!-- ═══════════════════════════ PAGE 1 — WALL POSTER ═══════════════════════════ -->
+<section class="sheet p1">
 
-  <!-- HEADER -->
-  <div class="head">
+  <header class="head">
     <div>
-      <h1>Greedy</h1>
-      <div class="tag">Make the locally optimal choice — no backtracking, no regrets.</div>
+      <h1>GREEDY</h1>
+      <div class="tag">Make the locally optimal choice — sort first, one pass, done.</div>
     </div>
-    <div class="brand">
-      देहाती Coder<br>
-      <b>dehaati coder</b>
-      DSA Wall Poster
-    </div>
-  </div>
+    <div class="brand"><b>🌾&nbsp; Dehaati Coder</b>Exchange argument · Sort · Scan</div>
+  </header>
 
-  <!-- ROW 1 — Core idea + When greedy works -->
-  <div class="row" style="grid-template-columns: 1fr 1fr; align-items: start;">
+  <!-- A: Activity Selection timeline + Core patterns -->
+  <div class="row" style="grid-template-columns: 1.4fr 1fr;">
 
     <div class="panel g">
-      <h2>🌾 Gaon Ki Baat</h2>
-      <div class="rule" style="margin-bottom:2.5mm; font-size:9.5pt; font-style:italic; line-height:1.5;">
-        "Greedy is like always eating the biggest piece of mithai first.
-        Sometimes that is not optimal (DP then), but when it is —
-        it is the fastest way."
-      </div>
-      <div class="rule">
-        <b>Locally optimal ≠ always globally optimal</b>
-        Greedy works only when each local best is part of the global best.
-        Prove it with an <b>exchange argument</b> first.
-      </div>
-      <div class="rule a">
-        <b>When greedy FAILS → use DP</b>
-        Arbitrary coin denominations · 0-1 Knapsack · Shortest path with negative edges
+      <h2>1 · Activity Selection — sort by END time</h2>
+      <!-- Timeline SVG -->
+      <svg viewBox="0 0 340 130" role="img" aria-label="Activity selection: 5 jobs on a timeline, 3 selected">
+        <defs>
+          <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#57534e"/>
+          </marker>
+        </defs>
+        <!-- axis -->
+        <line x1="10" y1="115" x2="330" y2="115" stroke="#1c1917" stroke-width="1.5" marker-end="url(#arr)"/>
+        <!-- tick marks and labels -->
+        <g font-family="SF Mono, Menlo, monospace" font-size="9" fill="#57534e">
+          <line x1="10"  y1="112" x2="10"  y2="118" stroke="#57534e" stroke-width="1"/>
+          <line x1="50"  y1="112" x2="50"  y2="118" stroke="#57534e" stroke-width="1"/>
+          <line x1="90"  y1="112" x2="90"  y2="118" stroke="#57534e" stroke-width="1"/>
+          <line x1="130" y1="112" x2="130" y2="118" stroke="#57534e" stroke-width="1"/>
+          <line x1="170" y1="112" x2="170" y2="118" stroke="#57534e" stroke-width="1"/>
+          <line x1="210" y1="112" x2="210" y2="118" stroke="#57534e" stroke-width="1"/>
+          <line x1="250" y1="112" x2="250" y2="118" stroke="#57534e" stroke-width="1"/>
+          <line x1="290" y1="112" x2="290" y2="118" stroke="#57534e" stroke-width="1"/>
+          <text x="7"   y="127">0</text>
+          <text x="47"  y="127">1</text>
+          <text x="87"  y="127">2</text>
+          <text x="127" y="127">3</text>
+          <text x="167" y="127">4</text>
+          <text x="207" y="127">5</text>
+          <text x="247" y="127">6</text>
+          <text x="287" y="127">7</text>
+        </g>
+        <!-- Job A [0-3] SELECTED -->
+        <rect x="10" y="8" width="120" height="22" rx="3" fill="#15803d" opacity=".85"/>
+        <text x="68" y="23" text-anchor="middle" font-family="Avenir Next,sans-serif" font-size="11" font-weight="700" fill="#fff">A [0–3] ✓</text>
+        <!-- Job B [1-4] REJECTED -->
+        <rect x="50" y="34" width="120" height="22" rx="3" fill="#b91c1c" opacity=".6"/>
+        <text x="110" y="49" text-anchor="middle" font-family="Avenir Next,sans-serif" font-size="11" font-weight="700" fill="#fff">B [1–4] ✗</text>
+        <!-- Job C [3-5] SELECTED -->
+        <rect x="130" y="8" width="80" height="22" rx="3" fill="#15803d" opacity=".85"/>
+        <text x="170" y="23" text-anchor="middle" font-family="Avenir Next,sans-serif" font-size="11" font-weight="700" fill="#fff">C [3–5] ✓</text>
+        <!-- Job D [4-7] REJECTED -->
+        <rect x="170" y="34" width="120" height="22" rx="3" fill="#b91c1c" opacity=".6"/>
+        <text x="230" y="49" text-anchor="middle" font-family="Avenir Next,sans-serif" font-size="11" font-weight="700" fill="#fff">D [4–7] ✗</text>
+        <!-- Job E [5-8] SELECTED -->
+        <rect x="210" y="8" width="80" height="22" rx="3" fill="#15803d" opacity=".85"/>
+        <text x="250" y="23" text-anchor="middle" font-family="Avenir Next,sans-serif" font-size="11" font-weight="700" fill="#fff">E [5–8] ✓</text>
+        <!-- annotation -->
+        <g font-family="Avenir Next,sans-serif" font-size="9.5" fill="#57534e">
+          <text x="10" y="74">Sort by end time → take A (ends 3) →</text>
+          <text x="10" y="88">skip B (start 1 &lt; lastEnd 3) → take C →</text>
+          <text x="10" y="102">skip D → take E.   Answer: <tspan font-weight="700" fill="#15803d">3 jobs.</tspan></text>
+        </g>
+      </svg>
+      <div class="rule" style="margin-top:1mm; margin-bottom:0;">
+        <b>Key invariant:</b> <code>if (start[i] &gt;= lastEnd) take it; lastEnd = end[i];</code>
       </div>
     </div>
 
     <div class="panel a">
-      <h2>⚡ 60-Second Revision</h2>
+      <h2>2 · Greedy blueprint</h2>
       <ol class="steps">
-        <li>Greedy makes one decision per step — no revisiting, no backtracking. <i>Commit and move on.</i></li>
-        <li><b>Sort first.</b> Almost every greedy starts by sorting — by end time, profit, distance, or value.</li>
-        <li>Proof: exchange argument — swap a non-greedy choice for greedy, show solution does not worsen.</li>
-        <li>Activity Selection: sort by END time (not start). Earliest finish frees the most future slots.</li>
-        <li>Assignment problems: sort BOTH arrays and pair i-th with i-th. Never closest-first.</li>
-        <li>Two-pass greedy: left → right pass, then right → left pass with max. Never both in one go.</li>
-        <li>Canonical coins (Indian): descending order. For arbitrary coins → DP.</li>
-        <li>Odd B negations remain after flipping all negatives? Flip the smallest absolute value.</li>
+        <li><b>Name the choice.</b> <i>Smallest? Largest? Earliest finish? Highest profit?</i></li>
+        <li><b>Sort to reach it.</b> <i>Sort array(s) so the best element is first (or last).</i></li>
+        <li><b>One pass, commit.</b> <i>Take it or skip — never go back.</i></li>
+        <li><b>Exchange argument.</b> <i>Assume non-greedy is optimal. Swap one element to match greedy — does the total worsen? No → greedy is safe.</i></li>
       </ol>
+      <div class="rule o" style="margin-top:2mm; margin-bottom:0;">
+        <b>When greedy FAILS → use DP</b>
+        Arbitrary coin denominations · 0-1 Knapsack · Negative-edge shortest paths
+      </div>
     </div>
-
   </div>
 
-  <!-- ROW 2 — Greedy Blueprint + Activity Selection visual -->
-  <div class="row" style="grid-template-columns: 5fr 7fr; align-items: start;">
+  <!-- B: Two-pass (Candy) + Sort-both (Mice) -->
+  <div class="row" style="grid-template-columns: 1fr 1fr;">
+
+    <div class="panel a">
+      <h2>3 · Two-pass greedy — <span class="big">Candy ↔</span></h2>
+      <!-- Candy two-pass SVG -->
+      <svg viewBox="0 0 320 108" role="img" aria-label="Candy distribution: left pass then right pass">
+        <defs>
+          <marker id="al" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#b45309"/></marker>
+          <marker id="ar2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#1d4ed8"/></marker>
+        </defs>
+        <!-- ratings row -->
+        <g font-family="Avenir Next,sans-serif" font-size="9.5" fill="#57534e">
+          <text x="4" y="14">Rating</text>
+        </g>
+        <g font-family="SF Mono,Menlo,monospace" font-size="13" font-weight="700" text-anchor="middle">
+          <rect x="40" y="2" width="30" height="20" rx="3" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="1"/>
+          <text x="55" y="17">1</text>
+          <rect x="80" y="2" width="30" height="20" rx="3" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="1"/>
+          <text x="95" y="17">0</text>
+          <rect x="120" y="2" width="30" height="20" rx="3" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="1"/>
+          <text x="135" y="17">2</text>
+          <rect x="160" y="2" width="30" height="20" rx="3" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="1"/>
+          <text x="175" y="17">1</text>
+          <rect x="200" y="2" width="30" height="20" rx="3" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="1"/>
+          <text x="215" y="17">0</text>
+        </g>
+        <!-- L→R pass arrow -->
+        <line x1="40" y1="31" x2="225" y2="31" stroke="#b45309" stroke-width="1.6" marker-end="url(#al)"/>
+        <text x="4" y="35" font-family="Avenir Next,sans-serif" font-size="9" fill="#b45309" font-weight="700">L→R</text>
+        <!-- L→R candy -->
+        <g font-family="SF Mono,Menlo,monospace" font-size="12" font-weight="700" text-anchor="middle" fill="#b45309">
+          <text x="55" y="50">1</text><text x="95" y="50">1</text><text x="135" y="50">2</text><text x="175" y="50">1</text><text x="215" y="50">1</text>
+        </g>
+        <!-- R→L pass arrow -->
+        <line x1="225" y1="62" x2="40" y2="62" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#ar2)"/>
+        <text x="236" y="66" font-family="Avenir Next,sans-serif" font-size="9" fill="#1d4ed8" font-weight="700">R→L</text>
+        <!-- Final candy with max -->
+        <g font-family="SF Mono,Menlo,monospace" font-size="12" font-weight="700" text-anchor="middle">
+          <rect x="40" y="72" width="30" height="22" rx="3" fill="#e7f6ec" stroke="#15803d" stroke-width="1.5"/>
+          <text x="55" y="87" fill="#15803d">2</text>
+          <rect x="80" y="72" width="30" height="22" rx="3" fill="#e7f6ec" stroke="#15803d" stroke-width="1.5"/>
+          <text x="95" y="87" fill="#15803d">1</text>
+          <rect x="120" y="72" width="30" height="22" rx="3" fill="#e7f6ec" stroke="#15803d" stroke-width="1.5"/>
+          <text x="135" y="87" fill="#15803d">3</text>
+          <rect x="160" y="72" width="30" height="22" rx="3" fill="#e7f6ec" stroke="#15803d" stroke-width="1.5"/>
+          <text x="175" y="87" fill="#15803d">2</text>
+          <rect x="200" y="72" width="30" height="22" rx="3" fill="#e7f6ec" stroke="#15803d" stroke-width="1.5"/>
+          <text x="215" y="87" fill="#15803d">1</text>
+        </g>
+        <text x="4" y="87" font-family="Avenir Next,sans-serif" font-size="9" fill="#15803d" font-weight="700">max</text>
+        <text x="260" y="87" font-family="Avenir Next,sans-serif" font-size="10" font-weight="700" fill="#15803d">= 9</text>
+        <text x="260" y="104" font-family="Avenir Next,sans-serif" font-size="8.5" fill="#57534e">total</text>
+      </svg>
+      <div style="font-size:8pt; color:var(--red); font-weight:700; margin-top:1mm;">
+        ✗ Both passes in one loop — constraints interact. Always two separate passes.
+      </div>
+    </div>
 
     <div class="panel b">
-      <h2>🗺 Greedy Blueprint</h2>
-      <ol class="steps">
-        <li><b>Name the greedy choice.</b> <i>What does "locally best" mean here — smallest, largest, earliest finish, highest profit?</i></li>
-        <li><b>Sort to enable it.</b> <i>Sort array(s) so the best element is always first (or last).</i></li>
-        <li><b>One pass, decide greedily.</b> <i>Take it or skip it — never go back.</i></li>
-        <li><b>Prove with exchange argument</b> (optional in interviews, essential in exams). <i>Assume non-greedy is optimal. Swap one element to match greedy — does the solution worsen? No → greedy is safe.</i></li>
+      <h2>4 · Sort both arrays — <span class="big">Pair i-th</span></h2>
+      <!-- Assign Mice to Holes SVG -->
+      <svg viewBox="0 0 300 108" role="img" aria-label="Sort both arrays and pair index-wise">
+        <!-- mice array -->
+        <text x="4" y="14" font-family="Avenir Next,sans-serif" font-size="9.5" fill="#57534e">Mice (sorted)</text>
+        <g font-family="SF Mono,Menlo,monospace" font-size="13" font-weight="700" text-anchor="middle">
+          <rect x="60" y="2" width="34" height="22" rx="3" fill="#fdf1d3" stroke="#b45309" stroke-width="1.5"/>
+          <text x="77" y="18" fill="#b45309">-4</text>
+          <rect x="104" y="2" width="34" height="22" rx="3" fill="#fdf1d3" stroke="#b45309" stroke-width="1.5"/>
+          <text x="121" y="18" fill="#b45309">2</text>
+          <rect x="148" y="2" width="34" height="22" rx="3" fill="#fdf1d3" stroke="#b45309" stroke-width="1.5"/>
+          <text x="165" y="18" fill="#b45309">3</text>
+        </g>
+        <!-- holes array -->
+        <text x="4" y="52" font-family="Avenir Next,sans-serif" font-size="9.5" fill="#57534e">Holes (sorted)</text>
+        <g font-family="SF Mono,Menlo,monospace" font-size="13" font-weight="700" text-anchor="middle">
+          <rect x="60" y="40" width="34" height="22" rx="3" fill="#e3ebfd" stroke="#1d4ed8" stroke-width="1.5"/>
+          <text x="77" y="56" fill="#1d4ed8">-2</text>
+          <rect x="104" y="40" width="34" height="22" rx="3" fill="#e3ebfd" stroke="#1d4ed8" stroke-width="1.5"/>
+          <text x="121" y="56" fill="#1d4ed8">4</text>
+          <rect x="148" y="40" width="34" height="22" rx="3" fill="#e3ebfd" stroke="#1d4ed8" stroke-width="1.5"/>
+          <text x="165" y="56" fill="#1d4ed8">6</text>
+        </g>
+        <!-- pairing lines -->
+        <line x1="77" y1="24" x2="77" y2="40" stroke="#15803d" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <line x1="121" y1="24" x2="121" y2="40" stroke="#15803d" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <line x1="165" y1="24" x2="165" y2="40" stroke="#15803d" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <!-- distances -->
+        <g font-family="SF Mono,Menlo,monospace" font-size="11" text-anchor="middle" fill="#57534e">
+          <text x="77"  y="78">|2|</text>
+          <text x="121" y="78">|2|</text>
+          <text x="165" y="78">|3|</text>
+        </g>
+        <text x="4" y="78" font-family="Avenir Next,sans-serif" font-size="9" fill="#57534e">dist</text>
+        <!-- answer -->
+        <text x="200" y="56" font-family="Avenir Next,sans-serif" font-size="10.5" font-weight="700" fill="#15803d">max = 3</text>
+        <text x="200" y="72" font-family="Avenir Next,sans-serif" font-size="8.5" fill="#57534e">answer</text>
+        <!-- wrong note -->
+        <rect x="200" y="82" width="96" height="22" rx="3" fill="#fde8e8" stroke="#b91c1c" stroke-width="1"/>
+        <text x="248" y="90" text-anchor="middle" font-family="Avenir Next,sans-serif" font-size="8" font-weight="700" fill="#b91c1c">✗ TreeSet closest-first</text>
+        <text x="248" y="100" text-anchor="middle" font-family="Avenir Next,sans-serif" font-size="8" fill="#b91c1c">minimises SUM, not MAX</text>
+      </svg>
+      <ol class="steps" style="margin-top:0;">
+        <li>Sort <code>mice[]</code> and <code>holes[]</code> independently.</li>
+        <li>Pair <code>mice[i]</code> with <code>holes[i]</code>. Answer = max <code>|mice[i]−holes[i]|</code>.</li>
       </ol>
     </div>
-
-    <div class="panel g">
-      <h2>🗓 Activity Selection — Sort by END TIME</h2>
-      <!-- Timeline visual -->
-      <div class="timeline" style="height:9mm; margin-bottom:5mm;">
-        <div class="axis"></div>
-        <!-- tick marks -->
-        <div class="tick-mark" style="left:0%"><div class="tick-label">0</div></div>
-        <div class="tick-mark" style="left:12.5%"><div class="tick-label">1</div></div>
-        <div class="tick-mark" style="left:25%"><div class="tick-label">2</div></div>
-        <div class="tick-mark" style="left:37.5%"><div class="tick-label">3</div></div>
-        <div class="tick-mark" style="left:50%"><div class="tick-label">4</div></div>
-        <div class="tick-mark" style="left:62.5%"><div class="tick-label">5</div></div>
-        <div class="tick-mark" style="left:75%"><div class="tick-label">6</div></div>
-        <div class="tick-mark" style="left:87.5%"><div class="tick-label">7</div></div>
-        <div class="tick-mark" style="left:100%"><div class="tick-label">8</div></div>
-        <!-- jobs — sorted by end time -->
-        <div class="job" style="left:0%;width:37.5%;top:0;background:var(--green);">A [0–3] ✓</div>
-        <div class="job" style="left:12.5%;width:37.5%;top:0;background:var(--red);opacity:.6;">B [1–4] ✗</div>
-        <div class="job" style="left:37.5%;width:25%;top:0;background:var(--green);">C [3–5] ✓</div>
-        <div class="job" style="left:50%;width:37.5%;top:0;background:var(--red);opacity:.6;">D [4–7] ✗</div>
-        <div class="job" style="left:62.5%;width:37.5%;top:0;background:var(--green);">E [5–8] ✓</div>
-      </div>
-      <div style="font-size:8pt; color:var(--soft); margin-bottom:2mm;">
-        Sort by end time → take A (ends 3) → skip B (overlaps) → take C (starts at 3 = last end) → skip D → take E. Answer: 3 jobs.
-      </div>
-      <div class="rule">
-        <b>Key invariant:</b> lastEnd = end time of last taken job.<br>
-        Take job i if <code>start[i] &gt;= lastEnd</code>. Update lastEnd = end[i].
-      </div>
-      <div class="rule a" style="margin-bottom:0;">
-        <b>Sort by START time → WRONG.</b> A short job starting late can block many future jobs.
-      </div>
-    </div>
-
   </div>
 
-  <!-- ROW 3 — Time Complexities + Common Mistakes -->
-  <div class="row" style="grid-template-columns: 1fr 1fr; align-items: start;">
-
-    <div class="panel t">
-      <h2>⏱ Time Complexities</h2>
+  <!-- C: Costs, When, Traps -->
+  <div class="row" style="grid-template-columns: 1fr 1fr 1fr;">
+    <div class="panel g">
+      <h2>5 · Costs</h2>
       <table>
         <tr class="hot"><td>Activity Selection</td><td>O(N log N)</td></tr>
-        <tr><td>Distribute Candy</td><td>O(N)</td></tr>
-        <tr class="hot"><td>Seats (median + normalize)</td><td>O(N log N)</td></tr>
+        <tr class="hot"><td>Candy (two-pass)</td><td>O(N)</td></tr>
+        <tr><td>Seats (normalize+median)</td><td>O(N log N)</td></tr>
         <tr><td>Assign Mice to Holes</td><td>O(N log N)</td></tr>
-        <tr><td>Max Sum B Negations</td><td>O(N log N)</td></tr>
-        <tr><td>Coin Problem (canonical)</td><td>O(denominations)</td></tr>
-        <tr class="hot"><td>Product of 3</td><td>O(N log N)</td></tr>
+        <tr><td>B Negations</td><td>O(N log N)</td></tr>
+        <tr><td>Coin problem (canonical)</td><td>O(denoms)</td></tr>
+        <tr><td>Product of 3</td><td>O(N log N)</td></tr>
       </table>
-      <div style="margin-top:2.5mm; font-size:8pt; color:var(--soft);">
-        All greedy solutions share one pattern: <b>O(N log N) sort + O(N) scan</b>.<br>
-        No DP table. No recursion stack. One pass after sort.
-      </div>
+      <div class="cap" style="margin-top:1.4mm">Pattern: <b>O(N log N) sort + O(N) scan.</b> No DP table, no recursion.</div>
     </div>
-
+    <div class="panel b">
+      <h2>6 · Use greedy when…</h2>
+      <ul class="tick">
+        <li>Sort + one scan finds the answer</li>
+        <li>Making the locally best choice never blocks the global best</li>
+        <li>Problem says "maximum number of non-overlapping intervals"</li>
+        <li>Problem says "minimum moves" with equal neighbours</li>
+        <li>Canonical coin system (1, 2, 5, 10, 25, 50, 100)</li>
+        <li>Assign items from two sorted arrays minimising max difference</li>
+      </ul>
+    </div>
     <div class="panel r">
-      <h2>⚠ Common Mistakes</h2>
-      <div class="rule r">
-        <span class="cross">✗</span><b>Sort by start time for Activity Selection</b><br>
-        <span class="tick">✓</span> Always sort by END time. Earliest finish = most time freed.
-      </div>
-      <div class="rule r">
-        <span class="cross">✗</span><b>TreeSet floor/ceiling (closest-first) for assignment</b><br>
-        <span class="tick">✓</span> Sort both arrays, pair index-wise. Closest-first minimizes sum, not max.
-      </div>
-      <div class="rule r">
-        <span class="cross">✗</span><b>Both passes in one loop for Candy</b><br>
-        <span class="tick">✓</span> Two separate passes. L→R then R→L with max(). Constraints interact.
-      </div>
-      <div class="rule r" style="margin-bottom:0;">
-        <span class="cross">✗</span><b>Greedy for arbitrary coin denominations</b><br>
-        <span class="tick">✓</span> Works only for canonical systems (1,2,5,10,…). Arbitrary → DP.
-      </div>
-    </div>
-
-  </div>
-
-  <!-- ROW 4 — Problems -->
-  <div class="panel" style="margin-top:0;">
-    <h2>📝 Must-Know Problems</h2>
-    <ul class="plist">
-      <li>
-        <span class="num">1</span>
-        <span class="ptitle"><b>Finish Maximum Jobs</b> <span class="badge g">Must Do</span></span>
-        <span class="pattern">Sort by end time · lastEnd tracking · N–1 joins pattern</span>
-      </li>
-      <li>
-        <span class="num">2</span>
-        <span class="ptitle"><b>Distribute Candy</b> <span class="badge g">Must Do</span></span>
-        <span class="pattern">Two-pass greedy · left pass: ascending constraint · right pass: descending constraint · take max</span>
-      </li>
-      <li>
-        <span class="num">3</span>
-        <span class="ptitle"><b>Seats</b> <span class="badge a">Good</span></span>
-        <span class="pattern">Normalize positions: q[i] = pos[i] − i · then take median · minimize sum of distances</span>
-      </li>
-      <li>
-        <span class="num">4</span>
-        <span class="ptitle"><b>Assign Mice to Holes</b> <span class="badge a">Good</span></span>
-        <span class="pattern">Sort both arrays · pair i-th mouse with i-th hole · minimize maximum distance</span>
-      </li>
-      <li>
-        <span class="num">5</span>
-        <span class="ptitle"><b>Max Array Sum After B Negations</b> <span class="badge a">Good</span></span>
-        <span class="pattern">Sort · flip negatives one by one · if B odd remainder: flip smallest |element|</span>
-      </li>
-      <li>
-        <span class="num">6</span>
-        <span class="ptitle"><b>Another Coin Problem</b> <span class="badge a">Good</span></span>
-        <span class="pattern">Canonical coins (100,50,25,10,5,2,1) · descending order · coins[i] = amount / denom</span>
-      </li>
-      <li>
-        <span class="num">7</span>
-        <span class="ptitle"><b>Product of 3</b> <span class="badge a">Good</span></span>
-        <span class="pattern">Sort · max(last3, first2 × last) · handles negatives automatically</span>
-      </li>
-    </ul>
-  </div>
-
-</div><!-- /sheet p1 -->
-
-<!-- ═══════════════════════════════════════════════════════ PAGE 2 — Pattern Cards -->
-<div class="sheet p2">
-
-  <div class="p2-label">🏹 Greedy — Pattern Cards &nbsp;·&nbsp; Dehaati Coder</div>
-
-  <!-- Card 1: Activity Selection -->
-  <div class="card" style="border-color:#9fd5b0;">
-    <h3 style="color:var(--green);">🗓 Activity Selection</h3>
-    <div class="sub">Finish Maximum Jobs · N non-overlapping intervals</div>
-    <ol>
-      <li>Sort jobs by <b>end time</b> ASC.</li>
-      <li>Set <code>count = 1</code>, <code>lastEnd = end[0]</code>.</li>
-      <li>For each job: if <code>start[i] &gt;= lastEnd</code> → take it, update <code>lastEnd = end[i]</code>, <code>count++</code>.</li>
-    </ol>
-    <div style="margin-top:2mm; font-size:8pt; background:var(--green-bg); padding:1.5mm 2mm; border-radius:1.5mm;">
-      <b>Why end time?</b> Earliest finish = earliest next slot opens = max future jobs possible.
-    </div>
-    <div style="margin-top:1.5mm; font-size:8pt; color:var(--soft);">
-      TC: O(N log N) · SC: O(1)
+      <h2>7 · Traps</h2>
+      <ul class="cross">
+        <li>Sort by <b>start time</b> for Activity Selection. Must sort by <b>end time</b>.</li>
+        <li>Use TreeSet floor/ceiling for assignment. Minimises sum, not max.</li>
+        <li>Both candy passes in one loop. Constraints interact — two passes mandatory.</li>
+        <li>Greedy on arbitrary coin denominations. Use DP.</li>
+        <li>Forget odd-B check for negations. Even flips cancel — act only when B%2==1.</li>
+        <li>Miss the two-negative product case in Product of 3.</li>
+      </ul>
     </div>
   </div>
 
-  <!-- Card 2: Two-Pass Candy -->
-  <div class="card" style="border-color:#ecc97a;">
-    <h3 style="color:var(--amber);">🍬 Two-Pass Greedy — Candy</h3>
-    <div class="sub">Distribute Candy · left + right constraint separately</div>
-    <ol>
-      <li>Init <code>candy[i] = 1</code> for all.</li>
-      <li>Left pass (i = 1 to N−1): if <code>rating[i] &gt; rating[i−1]</code> → <code>candy[i] = candy[i−1] + 1</code>.</li>
-      <li>Right pass (i = N−2 to 0): if <code>rating[i] &gt; rating[i+1]</code> → <code>candy[i] = max(candy[i], candy[i+1]+1)</code>.</li>
-      <li>Answer = sum of candy[].</li>
-    </ol>
-    <div style="margin-top:2mm; font-size:8pt; background:var(--amber-bg); padding:1.5mm 2mm; border-radius:1.5mm;">
-      <b>Key:</b> Two constraints interact — L→R handles left neighbour, R→L handles right. <b>Never both in one pass.</b>
+  <!-- footer -->
+  <div class="foot">
+    <div class="java mono">
+      <em>// Activity Selection (Java)</em><br>
+      Arrays.sort(jobs, (a, b) -&gt; a[1] - b[1]); <em>// sort by end</em><br>
+      int count = 1, lastEnd = jobs[0][1];<br>
+      for (int[] j : jobs) {<br>
+      &nbsp;&nbsp;if (j[0] &gt;= lastEnd) { count++; lastEnd = j[1]; }<br>
+      }
     </div>
-    <div style="margin-top:1.5mm; font-size:8pt; color:var(--soft);">
-      TC: O(N) · SC: O(N)
+    <div class="mantra">
+      <b>SORT → SCAN → COMMIT</b>
+      <span>Sort pehle, fir ek nazar dalo — answer usi mein hai.</span>
     </div>
   </div>
+</section>
 
-  <!-- Card 3: Seats / Median -->
-  <div class="card" style="border-color:#7dd3cc;">
-    <h3 style="color:var(--teal);">💺 Normalize + Median — Seats</h3>
-    <div class="sub">Group people together with minimum total moves</div>
-    <ol>
-      <li>Collect positions of all <code>'#'</code> into array <code>pos[]</code>.</li>
-      <li>Normalize: <code>q[i] = pos[i] − i</code>. This removes the "must leave gap" offset.</li>
-      <li>Find median of <code>q[]</code>: <code>med = q[n/2]</code>.</li>
-      <li>Answer = Σ <code>|q[i] − med|</code>.</li>
-    </ol>
-    <div style="margin-top:2mm; font-size:8pt; background:var(--teal-bg); padding:1.5mm 2mm; border-radius:1.5mm;">
-      <b>Why median?</b> Median minimises sum of absolute deviations — proven mathematically. Mean minimises squared error (DP problem).
+<p class="a3note">The cards below stay A4 (pocket size) and are left out of an A3 print. Switch to A4 to print them.</p>
+
+<!-- ═══════════════════════════ PAGE 2 — CUT-OUT CARDS ═══════════════════════════ -->
+<section class="sheet p2">
+  <div class="cuthead"><span>✂ Cut along the dashed lines — six cards for the study table</span><span>🌾 Dehaati Coder · Greedy</span></div>
+
+  <div class="card cg">
+    <div class="no">Card 1 · Activity Selection</div>
+    <h3>Sort by end time.</h3>
+    <div class="mid">
+      <code class="xl">if (start[i] &gt;= lastEnd)</code>
+      <code class="xl">&nbsp;&nbsp;take it; lastEnd = end[i];</code>
+      <p style="margin-top:2mm">Sort by <b>end time</b>, not start. Earliest finish frees the most future slots.</p>
+      <p>N jobs → at most N jobs selected, O(N log N) total.</p>
     </div>
-    <div style="margin-top:1.5mm; font-size:8pt; color:var(--soft);">
-      TC: O(N log N) · SC: O(N)
-    </div>
+    <div class="hook">Jaldi khatam hone wali activity pehle lo — woh sabse jaldi slot khaali karti hai.</div>
   </div>
 
-  <!-- Card 4: Assignment / Sort Both -->
-  <div class="card" style="border-color:#a9bff5;">
-    <h3 style="color:var(--blue);">🐭 Sort Both Arrays — Assign</h3>
-    <div class="sub">Assign Mice to Holes · minimize maximum distance</div>
-    <ol>
-      <li>Sort <code>mice[]</code> ASC, sort <code>holes[]</code> ASC.</li>
-      <li>Pair <code>mice[i]</code> with <code>holes[i]</code> for every i.</li>
-      <li>Answer = max over all i of <code>|mice[i] − holes[i]|</code>.</li>
-    </ol>
-    <div style="margin-top:2mm; font-size:8pt; background:var(--blue-bg); padding:1.5mm 2mm; border-radius:1.5mm;">
-      <b>Exchange argument:</b> If any crossing pair exists (mouse A → hole B, mouse B → hole A where A &lt; B), uncrossing them never increases the maximum. So sorted pairing is always optimal.
+  <div class="card ca">
+    <div class="no">Card 2 · Candy (Two-Pass)</div>
+    <h3>Left then Right.</h3>
+    <div class="mid">
+      <ol class="steps">
+        <li>Init all candy = 1.</li>
+        <li>L→R: if rating[i] &gt; rating[i−1], candy[i] = candy[i−1]+1.</li>
+        <li>R→L: if rating[i] &gt; rating[i+1], candy[i] = max(candy[i], candy[i+1]+1).</li>
+        <li>Answer = sum of candy[].</li>
+      </ol>
     </div>
-    <div style="margin-top:1.5mm; font-size:8pt; color:var(--red); font-weight:700;">
-      ✗ NEVER use TreeSet floor/ceiling — that minimises SUM, not MAX.
-    </div>
-    <div style="margin-top:1mm; font-size:8pt; color:var(--soft);">
-      TC: O(N log N) · SC: O(1)
-    </div>
+    <div class="hook">Dono constraints alag-alag hain — ek pass mein dono satisfy nahi hoti.</div>
   </div>
 
-  <!-- Card 5: B Negations -->
-  <div class="card" style="border-color:#9fd5b0;">
-    <h3 style="color:var(--green);">➖ B Negations — Max Sum</h3>
-    <div class="sub">Maximum Array Sum After B Negations (LC 1005)</div>
-    <ol>
-      <li>Sort array ASC.</li>
-      <li>While <code>B &gt; 0</code> and <code>arr[i] &lt; 0</code>: negate <code>arr[i]</code>, <code>i++</code>, <code>B--</code>.</li>
-      <li>If <code>B % 2 == 1</code>: negate the element with smallest absolute value.</li>
-      <li>Return sum of array.</li>
-    </ol>
-    <div style="margin-top:2mm; font-size:8pt; background:var(--green-bg); padding:1.5mm 2mm; border-radius:1.5mm;">
-      <b>Why B%2?</b> Even flips on same element cancel out. Only odd remainder matters — flip the least costly element.
+  <div class="card cb">
+    <div class="no">Card 3 · Seats (Median)</div>
+    <h3>Normalize, then median.</h3>
+    <div class="mid">
+      <code class="xl">q[i] = pos[i] − i</code>
+      <code class="xl">med = q[n/2]</code>
+      <code class="xl">ans = Σ |q[i] − med|</code>
+      <p style="margin-top:2mm"><b>Why median?</b> It minimises sum of absolute deviations (proven). Mean minimises squared error — that's DP.</p>
     </div>
-    <div style="margin-top:1.5mm; font-size:8pt; color:var(--soft);">
-      TC: O(N log N) · SC: O(1)
-    </div>
+    <div class="hook">Offset nikalo pehle, fir median pe milao — minimum total movement.</div>
   </div>
 
-  <!-- Card 6: Product of 3 -->
-  <div class="card" style="border-color:#ecc97a;">
-    <h3 style="color:var(--amber);">✖ Product of 3 Numbers</h3>
-    <div class="sub">Maximum product of any 3 elements (LC 628)</div>
-    <ol>
-      <li>Sort array ASC.</li>
-      <li>Candidate 1: <code>arr[n−1] × arr[n−2] × arr[n−3]</code> (3 largest positives).</li>
-      <li>Candidate 2: <code>arr[0] × arr[1] × arr[n−1]</code> (2 most-negative × largest positive).</li>
-      <li>Answer = <code>max(candidate1, candidate2)</code>.</li>
-    </ol>
-    <div style="margin-top:2mm; font-size:8pt; background:var(--amber-bg); padding:1.5mm 2mm; border-radius:1.5mm;">
-      <b>Why only 2 cases?</b> Negative × negative = positive. Largest product uses either 3 large positives, or 2 large-magnitude negatives × 1 positive. No other combination can win.
+  <div class="card cg">
+    <div class="no">Card 4 · Assign (Sort Both)</div>
+    <h3>Sort both, pair i-th.</h3>
+    <div class="mid">
+      <ol class="steps">
+        <li>Sort mice[] ASC, holes[] ASC.</li>
+        <li>Pair mice[i] with holes[i].</li>
+        <li>Answer = max |mice[i] − holes[i]|.</li>
+      </ol>
+      <p style="margin-top:2mm; color:var(--red); font-weight:700;">✗ NEVER TreeSet floor/ceiling — that minimises SUM, not MAX.</p>
+      <p>Exchange argument: any crossing increases the max. Sorted is optimal.</p>
     </div>
-    <div style="margin-top:1.5mm; font-size:8pt; color:var(--soft);">
-      TC: O(N log N) · SC: O(1)
-    </div>
+    <div class="hook">Dono ko sort karo, same index pe milao — maximum distance minimize hoti hai.</div>
   </div>
 
-</div><!-- /sheet p2 -->
+  <div class="card ca">
+    <div class="no">Card 5 · B Negations</div>
+    <h3>Flip negatives, check B%2.</h3>
+    <div class="mid">
+      <ol class="steps">
+        <li>Sort array ASC.</li>
+        <li>While B &gt; 0 and arr[i] &lt; 0: negate arr[i], i++, B−−.</li>
+        <li>If B % 2 == 1: negate smallest |element|.</li>
+        <li>Return sum.</li>
+      </ol>
+      <p style="margin-top:1.5mm">Even flips on the same element cancel — only odd B remainder changes the answer.</p>
+    </div>
+    <div class="hook">Saare negative palto, phir agar B odd hai — sabse chhota wala ek aur palto.</div>
+  </div>
 
+  <div class="card cr">
+    <div class="no">Card 6 · Product of 3</div>
+    <h3>Sort, two candidates.</h3>
+    <div class="mid">
+      <code class="xl" style="font-size:11pt;">max(a[n-1]×a[n-2]×a[n-3],</code>
+      <code class="xl" style="font-size:11pt;">&nbsp;&nbsp;&nbsp;&nbsp;a[0]×a[1]×a[n-1])</code>
+      <p style="margin-top:2mm"><b>Candidate 1:</b> 3 largest positives.<br>
+      <b>Candidate 2:</b> 2 most-negative × largest positive (negative × negative = positive).</p>
+      <p style="margin-top:1.5mm">Only these two cases can win — no other combination is larger.</p>
+    </div>
+    <div class="hook">Ya to 3 bade lo, ya 2 negative milao bade positive se.</div>
+  </div>
+</section>
+
+<script>
+  var HINTS = {
+    a4: 'A4 · page 1 = wall poster, page 2 = six cut-out cards. Print at 100% scale with "Background graphics" on.',
+    a3: 'A3 · wall poster only, 1.4× bigger. In the print dialog choose "Save as PDF" (or an A3 printer) with "Background graphics" on.'
+  };
+  function setSize(size) {
+    if (size !== 'a3') size = 'a4';
+    document.documentElement.classList.toggle('a3', size === 'a3');
+    document.getElementById('page-size').textContent = '@page { size: ' + size.toUpperCase() + '; margin: 0; }';
+    document.getElementById('hint').textContent = HINTS[size];
+    document.querySelectorAll('.seg button').forEach(function(b) {
+      b.setAttribute('aria-pressed', String(b.dataset.size === size));
+    });
+    try { localStorage.setItem('dehaaticoder_poster_size', size); } catch(e) {}
+  }
+  document.querySelectorAll('.seg button').forEach(function(b) {
+    b.addEventListener('click', function() { setSize(b.dataset.size); });
+  });
+  var saved = null;
+  try { saved = localStorage.getItem('dehaaticoder_poster_size'); } catch(e) {}
+  setSize(location.hash === '#a3' ? 'a3' : location.hash === '#a4' ? 'a4' : saved);
+</script>
 </body>
 </html>

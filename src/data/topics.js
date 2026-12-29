@@ -105,7 +105,7 @@ export const topics = [
     description: 'Always get the min or max in O(1). Essential for k-th element problems.',
     gaonKiBaat: 'Heap is like a priority queue at a hospital. Whoever is most critical gets attended first, always.',
     tags: ['heap', 'priority-queue'],
-    status: 'coming-soon',
+    status: 'available',
   },
   {
     slug: 'greedy',
@@ -117,7 +117,7 @@ export const topics = [
     description: 'Make the locally optimal choice at each step. No backtracking — greedy bets on the best now.',
     gaonKiBaat: 'Greedy is like always eating the biggest piece of mithai first. Sometimes that is not optimal (DP then), but when it is — it is the fastest way.',
     tags: ['greedy', 'sorting', 'activity-selection'],
-    status: 'coming-soon',
+    status: 'available',
   },
   {
     slug: 'graph',

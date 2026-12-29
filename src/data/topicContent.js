@@ -2560,4 +2560,350 @@ ROLLBACK;  -- undoes all changes since START TRANSACTION
       },
     ],
   },
+
+  heap: {
+    intro: `A heap is a complete binary tree stored as a plain array, with one rule: in a min heap, every parent is ≤ its children (max heap: ≥). That single rule guarantees the minimum (or maximum) is always at index 0, reachable in O(1). Insert and extract both cost O(log N) — just one path up or down the tree.`,
+    whyItWorks: `Because it is a Complete Binary Tree, there are no gaps in the array. The index maths — left child = 2i+1, right child = 2i+2, parent = (i−1)/2 — work perfectly. The heap order property (every parent ≤ children) means the smallest value always bubbles to the top. Any change is fixed in O(log N) by walking one root-to-leaf path, never the whole tree.`,
+    teachingFlow: [
+      { step: 'Motivation',     desc: 'Connecting ropes: always join the two smallest. Sort every round = slow. Heap = O(N log N).' },
+      { step: 'Shape Rule',     desc: 'Complete Binary Tree — all levels full, last level filled left to right. No gaps → array storage works.' },
+      { step: 'Order Rule',     desc: 'Min heap: parent ≤ children. Max heap: parent ≥ children. Root = min (or max) always.' },
+      { step: 'Array Storage',  desc: 'Level-order in an array. left = 2i+1, right = 2i+2, parent = (i−1)/2. No pointers needed.' },
+      { step: 'Insert',         desc: 'Add at END, climb UP (swap with parent while smaller). O(log N).' },
+      { step: 'Extract Min',    desc: 'Swap root ↔ LAST, remove last, sink DOWN (swap with smaller child). O(log N).' },
+      { step: 'Build Heap',     desc: 'Heapify every non-leaf from bottom to top. O(N) — not O(N log N).' },
+    ],
+    keyInsight: 'A heap is NOT sorted. Only parent-vs-child is guaranteed. Siblings have no order. The heap only promises you O(1) access to the minimum — everything else takes O(log N) to fix.',
+
+    patternsTitle: 'The 4 Heap Patterns',
+    patterns: [
+      {
+        name: 'Pattern 1 — Build a Min Heap by Hand',
+        when: 'Interviewer says "implement a min heap". Two helpers do everything: climb up on insert, sink down on extract.',
+        whyThisPattern: 'Insert puts the new element at the end (shape stays valid), then fixes order by climbing up. Extract takes the min from root, puts the last element there (shape stays valid), then fixes order by sinking down. Two operations, two directions.',
+        keyRule: 'Sink down: ALWAYS swap with the SMALLER child. If you swap with the bigger child, the smaller child ends up under a parent that may be larger than it — order breaks.',
+        examples: 'Implement Min Heap, Implement Max Heap, Heap Sort',
+        code: `List<Integer> heap = new ArrayList<>();
+
+void insert(int x) {
+    heap.add(x);                        // 1. add at the END
+    int i = heap.size() - 1;
+    while (i > 0) {                     // 2. climb UP
+        int p = (i - 1) / 2;
+        if (heap.get(p) <= heap.get(i)) break;
+        Collections.swap(heap, p, i);
+        i = p;
+    }
+}
+
+int extractMin() {
+    int min = heap.get(0);
+    int last = heap.size() - 1;
+    Collections.swap(heap, 0, last);    // root <-> LAST
+    heap.remove(last);                  // remove old root
+    sinkDown(0);
+    return min;
+}
+
+void sinkDown(int i) {
+    int n = heap.size();
+    while (2 * i + 1 < n) {            // left child must exist
+        int l = 2 * i + 1, r = 2 * i + 2;
+        int small = l;
+        if (r < n && heap.get(r) < heap.get(l)) small = r;
+        if (heap.get(i) <= heap.get(small)) break;
+        Collections.swap(heap, i, small);
+        i = small;
+    }
+}`,
+      },
+      {
+        name: 'Pattern 2 — Build Heap in O(N)',
+        when: 'You are handed a plain unsorted array and need to turn it into a heap without N separate inserts.',
+        whyThisPattern: 'Leaves are already valid heaps (no children). Start from the last non-leaf (index n/2 − 1) and sink down each node toward index 0. Half the nodes do zero work, a quarter do 1 level, an eighth do 2 — the sum is O(N) by AGP series.',
+        keyRule: 'Start index = n/2 − 1 (parent of the last element). Go down to 0. Never go up — only sinkDown is called here.',
+        examples: 'Build Heap, Heap Sort',
+        code: `// Turn any array into a min heap in O(N)
+int[] a = {5, 13, -2, 11, 27, 31, 0, 19};
+int n = a.length;
+
+for (int i = n / 2 - 1; i >= 0; i--) {
+    sinkDown(i, a, n);
+}
+
+// Why O(N)?
+// N/2 leaves    → 0 swaps
+// N/4 nodes     → 1 swap each
+// N/8 nodes     → 2 swaps each
+// Sum = N/4·1 + N/8·2 + ... = N  (AGP)`,
+      },
+      {
+        name: 'Pattern 3 — PriorityQueue (what you type in interviews)',
+        when: 'Any problem that needs "smallest right now" or "largest right now". Do not hand-write a heap unless explicitly asked.',
+        whyThisPattern: 'Java\'s PriorityQueue is a min heap by default. For max heap, pass Collections.reverseOrder(). For custom objects, pass a comparator. Three operations matter: add (insert), peek (look at top), poll (remove top).',
+        keyRule: 'Never iterate a PriorityQueue expecting sorted output — it prints internal array order, not sorted order. Always poll() until empty to get sorted output.',
+        examples: 'Connect Ropes, Kth Largest Element, Top K Frequent, Merge K Sorted Lists',
+        code: `// Min heap (default)
+PriorityQueue<Integer> minH = new PriorityQueue<>();
+
+// Max heap
+PriorityQueue<Integer> maxH = new PriorityQueue<>(Collections.reverseOrder());
+
+// Custom comparator (sort int[] by second element)
+PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> Integer.compare(a[1], b[1]));
+
+minH.add(x);    // insert    O(log N)
+minH.peek();    // look top  O(1)
+minH.poll();    // remove    O(log N)
+
+// ✗ Wrong — prints internal array order
+for (int x : minH) System.out.println(x);
+
+// ✓ Correct — sorted output
+while (!minH.isEmpty()) System.out.println(minH.poll());`,
+      },
+      {
+        name: 'Pattern 4 — Top K with a size-K heap',
+        when: '"Kth largest", "top K elements", "K closest points". Keep a MIN heap of exactly K elements — the top is always the K-th largest.',
+        whyThisPattern: 'A min heap of size K keeps the K largest seen so far. When a new element comes in: if it is larger than the top (the smallest of the K largest), the top is too small to be in the top K — throw it out. This runs in O(N log K), better than sorting when K is small.',
+        keyRule: 'Kth LARGEST → MIN heap of size K. It feels backwards but: the min of the top-K is the K-th largest. The heap throws out whoever is too small to stay in the top K.',
+        examples: 'Kth Largest Element in an Array, Top K Frequent Elements, K Closest Points to Origin',
+        code: `int kthLargest(int[] nums, int k) {
+    PriorityQueue<Integer> pq = new PriorityQueue<>();  // MIN heap
+    for (int x : nums) {
+        pq.add(x);
+        if (pq.size() > k) pq.poll();   // throw out the smallest
+    }
+    return pq.peek();   // smallest of the K largest = Kth largest
+}
+// O(N log K) time, O(K) space
+
+// Connect Ropes — always pick 2 smallest
+long minCost(int[] ropes) {
+    PriorityQueue<Long> pq = new PriorityQueue<>();
+    for (int r : ropes) pq.add((long) r);
+    long cost = 0;
+    while (pq.size() > 1) {
+        long a = pq.poll(), b = pq.poll();
+        cost += a + b;
+        pq.add(a + b);
+    }
+    return cost;
+}`,
+      },
+    ],
+
+    animations: [
+      { file: 'heap-insert.html',       title: 'Insert — climb UP' },
+      { file: 'heap-extract.html',      title: 'Extract Min — sink DOWN' },
+      { file: 'heap-build.html',        title: 'Build Heap O(N)' },
+    ],
+
+    conceptComparisons: [
+      {
+        title: 'Heap vs BST vs Sorted Array',
+        intro: 'All three give fast access to the min/max — but differ in everything else.',
+        headers: ['Operation', 'Min Heap', 'BST (balanced)', 'Sorted Array'],
+        rows: [
+          ['Get min',    'O(1)',      'O(log N)',  'O(1)'],
+          ['Insert',     'O(log N)', 'O(log N)',  'O(N)'],
+          ['Delete min', 'O(log N)', 'O(log N)',  'O(N)'],
+          ['Search any', 'O(N)',     'O(log N)',  'O(log N)'],
+          ['Build from array', 'O(N)', 'O(N log N)', 'O(N log N)'],
+          ['Memory',     'Array — cache friendly', 'Nodes + pointers', 'Array'],
+        ],
+        footer: 'Pick heap when: you only need the min/max repeatedly and never search for arbitrary values.',
+      },
+      {
+        title: 'Min Heap vs Max Heap',
+        headers: ['Property', 'Min Heap', 'Max Heap'],
+        rows: [
+          ['Root contains', 'Minimum', 'Maximum'],
+          ['Order rule', 'parent ≤ children', 'parent ≥ children'],
+          ['Java PQ default', 'Yes (new PriorityQueue<>())', 'No — need Collections.reverseOrder()'],
+          ['Use when', 'Kth LARGEST, Connect Ropes, Merge K sorted', 'Kth SMALLEST, Last Stone Weight'],
+        ],
+      },
+    ],
+
+    commonMistakes: [
+      'Thinking a heap is sorted — it is NOT. [1, 5, 2, 9, 6] is a valid min heap. Only parent-vs-child is guaranteed.',
+      'Forgetting to check that the right child index exists before reading heap[r] in sinkDown.',
+      'Using (a, b) -> b - a for a max heap comparator — overflows for large or negative numbers. Use Integer.compare(b, a).',
+      'Iterating a PriorityQueue with a for-each loop expecting sorted order — it prints internal array order.',
+      'Using int instead of long for rope/cost sums that can reach 10^9 × 10^5.',
+      'Starting Build Heap from index 0 — start from n/2 − 1 (last non-leaf). Index 0 is the last node you heapify.',
+      'Applying sinkDown during insert (should climb UP) or climbUp during extract (should sink DOWN).',
+      'Arrays.asList() returns a fixed-size list — list.add() throws UnsupportedOperationException. Always use new ArrayList<>(Arrays.asList(...)).',
+      'Two separate if blocks for left/right child check in sinkDown causes double-swap in same iteration. Use else-if or find smallerChild first, then ONE swap.',
+      'Forgetting i = smallerChild after swap in sinkDown — loop runs forever. i must update on every swap.',
+      'while(list.size() >= 0) never terminates — size is never negative. Use list.size() > 0.',
+      'list.add(index, value) in Insert shifts elements (inserts) instead of replacing. Use list.set(index, value).',
+    ],
+
+    gotchas: [
+      {
+        title: 'Max heap comparator (b − a) overflows',
+        wrong: `// ❌ breaks for large or negative numbers
+new PriorityQueue<>((a, b) -> b - a);`,
+        right: `// ✅ always safe
+new PriorityQueue<>(Collections.reverseOrder());
+new PriorityQueue<>((a, b) -> Integer.compare(b, a));`,
+        explanation: 'When b is Integer.MIN_VALUE and a is positive, b − a wraps around to a positive number — the comparator gives the wrong sign silently.',
+        dehaatiLine: 'Ghataav mein bhi overflow hoti hai bhaiya. Integer.compare use karo, seedha safe.',
+      },
+      {
+        title: 'SinkDown: right child index not checked',
+        wrong: `// ❌ crashes when right child does not exist
+while (true) {
+    int l = 2*i+1, r = 2*i+2;
+    if (heap.get(r) < heap.get(l)) ...  // IndexOutOfBounds!
+}`,
+        right: `// ✅ left must exist to continue; right is optional
+while (2*i + 1 < n) {
+    int l = 2*i+1, r = 2*i+2;
+    int small = l;
+    if (r < n && heap.get(r) < heap.get(l)) small = r;
+    if (heap.get(i) <= heap.get(small)) break;
+    Collections.swap(heap, i, small);
+    i = small;
+}`,
+        explanation: 'A node at the last level may have only a left child. Blindly reading index r = 2i+2 throws IndexOutOfBoundsException.',
+        dehaatiLine: 'Pehle dekho ki bachcha hai ya nahi, phir uthao. Khali jagah pe haath mat daalo.',
+      },
+      {
+        title: 'Iterating PriorityQueue expects sorted output',
+        wrong: `// ❌ prints internal array order, NOT sorted
+for (int x : pq) System.out.println(x);`,
+        right: `// ✅ poll until empty to get sorted order
+while (!pq.isEmpty()) System.out.println(pq.poll());`,
+        explanation: 'PriorityQueue\'s iterator traverses the backing array, not in priority order. Only poll() gives you the guaranteed min each time.',
+        dehaatiLine: 'Queue se samaan nikalna ho to darwaza se nikalo, andar se kheenchne pe kuch bhi aa sakta hai.',
+      },
+      {
+        title: 'Using int for rope/cost sums',
+        wrong: `// ❌ cost can exceed Integer.MAX_VALUE
+int cost = 0;
+PriorityQueue<Integer> pq = new PriorityQueue<>();`,
+        right: `// ✅ use long
+long cost = 0;
+PriorityQueue<Long> pq = new PriorityQueue<>();
+for (int r : ropes) pq.add((long) r);`,
+        explanation: 'Rope lengths up to 10^9, up to 10^5 ropes → cumulative cost can reach ~10^14, which overflows int (max ~2×10^9).',
+        dehaatiLine: 'Raasi ki lambai choti lage, par jodne ke baad hisaab bada ho jaata hai. Long rakho.',
+      },
+    ],
+
+    quiz: [
+      {
+        q: 'In an array-based heap, where are the children of index i?',
+        options: ['i + 1 and i + 2', '2i and 2i + 1', '2i + 1 and 2i + 2', 'i / 2 and i / 2 + 1'],
+        answer: 2,
+        explanation: 'With 0-based indexing: left = 2i + 1, right = 2i + 2, parent = (i − 1) / 2.',
+      },
+      {
+        q: 'Which array is a valid MIN heap?',
+        options: ['[1, 5, 2, 9, 6]', '[2, 5, 2, 6, 3]', '[1, 2, 3, 0]', '[5, 4, 3, 2, 1]'],
+        answer: 0,
+        explanation: '[1,5,2,9,6]: 1 ≤ 5 and 1 ≤ 2; 5 ≤ 9 and 5 ≤ 6. Valid. In [2,5,2,6,3]: index 1 (value 5) has child at index 4 (value 3), and 5 > 3 — invalid.',
+      },
+      {
+        q: 'During extract min, the root is swapped with which element?',
+        options: ['Its smaller child', 'Its larger child', 'The last element of the array', 'The largest element in the heap'],
+        answer: 2,
+        explanation: 'Always the last element, whatever its value. Removing the last slot keeps the tree complete (no hole). The child swaps happen afterwards while sinking down.',
+      },
+      {
+        q: 'What is the time complexity of building a heap from an unsorted array of N elements?',
+        options: ['O(log N)', 'O(N)', 'O(N log N)', 'O(N²)'],
+        answer: 1,
+        explanation: 'Sink down from n/2 − 1 to 0. Half the nodes are leaves (0 work), a quarter move 1 level, an eighth move 2 … the sum converges to N (AGP).',
+      },
+      {
+        q: 'To find the K-th LARGEST element with O(K) space, which heap do you keep?',
+        options: ['Max heap of size N', 'Min heap of size K', 'Max heap of size K', 'Two heaps of size N/2'],
+        answer: 1,
+        explanation: 'A min heap of size K throws out the smallest whenever it grows past K. What stays are the K largest, and the top (their minimum) is the K-th largest.',
+      },
+      {
+        q: 'Sinking down: the node is 12, its children are 4 and 5. What happens?',
+        options: ['Swap with 5', 'Swap with 4', 'Swap with both', 'No swap needed'],
+        answer: 1,
+        explanation: 'Swap with the smaller child (4). Then 4 sits above both 5 and 12. If 5 came up it would sit above 4 and break the min-heap rule.',
+      },
+      {
+        q: 'You have 6 ropes and always join the two shortest. How many joins until one rope is left?',
+        options: ['3', '5', '6', '12'],
+        answer: 1,
+        explanation: 'Each join removes 2 and adds 1, so the count drops by 1. 6 → 1 takes 5 joins. N ropes → N − 1 joins.',
+      },
+      {
+        q: 'Why is "new PriorityQueue<>((a, b) -> b - a)" risky as a max heap?',
+        options: ['It creates a min heap instead', 'b − a can overflow int and give the wrong sign', 'Lambdas are not allowed in PriorityQueue', 'It makes poll() O(N)'],
+        answer: 1,
+        explanation: 'For large or negative values b − a overflows. Use Collections.reverseOrder() or Integer.compare(b, a).',
+      },
+      {
+        q: 'In a min heap of N elements, where is the MAXIMUM element?',
+        options: ['Index N − 1, always', 'Index 0', 'At some leaf — you must scan all leaves', 'Index N / 2, always'],
+        answer: 2,
+        explanation: 'The max cannot have children smaller than it (they would violate heap order), so it must be a leaf. But which leaf is unknown — a min heap only gives you the minimum for free.',
+      },
+      {
+        q: 'Minimum cost to connect ropes [1, 2, 3, 4]?',
+        options: ['10', '19', '20', '30'],
+        answer: 1,
+        explanation: '1+2=3 → [3,3,4]. 3+3=6 → [4,6]. 4+6=10. Total cost = 3+6+10 = 19.',
+      },
+    ],
+
+    problems: [
+      { slug: 'connect-ropes',                   title: 'Connect the Ropes (Min Cost)',                      difficulty: 'Medium', lcNum: null },
+      { slug: 'kth-largest-element',             title: 'Kth Largest Element in an Array',                   difficulty: 'Medium', lcNum: 215  },
+      { slug: 'top-k-frequent',                  title: 'Top K Frequent Elements',                           difficulty: 'Medium', lcNum: 347  },
+      { slug: 'last-stone-weight',               title: 'Last Stone Weight',                                 difficulty: 'Easy',   lcNum: 1046 },
+      { slug: 'k-closest-points',                title: 'K Closest Points to Origin',                        difficulty: 'Medium', lcNum: 973  },
+      { slug: 'merge-k-sorted-lists',            title: 'Merge K Sorted Lists',                              difficulty: 'Hard',   lcNum: 23   },
+      { slug: 'meeting-rooms-2',                 title: 'Meeting Rooms II',                                  difficulty: 'Medium', lcNum: 253  },
+      { slug: 'k-places-apart',                  title: 'Sort Nearly Sorted Array (K Places Apart)',         difficulty: 'Medium', lcNum: null },
+      { slug: 'build-a-heap',                    title: 'Build a Min Heap (Heapify)',                        difficulty: 'Medium', lcNum: null },
+      { slug: 'heap-queries',                    title: 'Heap Queries (Insert & Extract Min)',               difficulty: 'Easy',   lcNum: null },
+      { slug: 'minimum-largest-element',         title: 'Minimum Largest Element After B Operations',        difficulty: 'Medium', lcNum: null },
+      { slug: 'misha-and-candies',               title: 'Misha and Candies',                                 difficulty: 'Medium', lcNum: null },
+      { slug: 'running-median',                  title: 'Running Median of a Data Stream',                   difficulty: 'Hard',   lcNum: 295  },
+      { slug: 'flipkarts-challenge-inventory',   title: "Flipkart's Challenge — Job Scheduling",             difficulty: 'Hard',   lcNum: null },
+      { slug: 'kth-smallest-sorted-matrix',      title: 'Kth Smallest Element in a Sorted Matrix',          difficulty: 'Medium', lcNum: 378  },
+      { slug: 'ways-to-form-max-heap',           title: 'Ways to Form a Max Heap',                          difficulty: 'Hard',   lcNum: null },
+    ],
+  },
+
+  greedy: {
+    intro: 'A greedy algorithm makes the locally optimal choice at each step, hoping to find a global optimum. No backtracking, no DP table — just one confident decision per step. It works when a problem has the "greedy choice property": choosing the best option now never blocks a better total outcome.',
+    whyItWorks: 'Greedy works when you can prove that the local best is always part of the global best. The proof is usually an "exchange argument": assume a non-greedy solution is optimal, then show that swapping any element to match the greedy choice does not make it worse. Activity Selection (sort by end time) is the classic proof.',
+    teachingFlow: [
+      { step: 'Identify the greedy choice',    desc: 'What does "locally best" mean here? Earliest finish? Highest profit? Minimum distance? Name it.' },
+      { step: 'Prove it is safe',              desc: 'Exchange argument: if we swap a non-greedy choice for the greedy one, the solution does not worsen.' },
+      { step: 'Sort to enable the choice',     desc: 'Most greedy algorithms start with sorting — by end time, profit, position, or value.' },
+      { step: 'Scan and decide',               desc: 'One linear pass: apply the greedy choice at each step (take or skip, negate or leave, pair with i-th).' },
+      { step: 'Know when greedy fails',        desc: 'Arbitrary coin denominations, 0-1 Knapsack, shortest paths with negative edges — these need DP or Dijkstra, not greedy.' },
+    ],
+    keyInsight: 'Sort first, then one pass. The greedy choice is usually the smallest, largest, or earliest-ending element. If the problem asks to MINIMIZE MAX or MAXIMIZE MIN, sorting + pairing is almost always the answer.',
+    animations: [],
+    commonMistakes: [
+      'Using greedy for arbitrary coin denominations — works for canonical systems (Indian currency), fails for [1,3,4] where DP is needed.',
+      'Sorting by start time for Activity Selection — must sort by END time. Earliest finish = most time freed for future jobs.',
+      'Using closest-first (TreeSet floor/ceiling) for assignment problems — minimizes SUM of distances, not MAXIMUM. Sort both arrays and pair i-th.',
+      'Two-pass greedy for candy distribution: doing both directions in one pass. Left and right constraints interact — always do two separate passes.',
+      'Forgetting the B%2==1 check for negation problems — if B operations remain after flipping negatives and B is even, nothing changes (double negation). Act only on odd B.',
+    ],
+    problems: [
+      { slug: 'finish-maximum-jobs',         title: 'Finish Maximum Jobs (Activity Selection)',       difficulty: 'Medium', lcNum: null },
+      { slug: 'distribute-candy',            title: 'Distribute Candy',                               difficulty: 'Hard',   lcNum: 135  },
+      { slug: 'seats',                       title: 'Seats (Minimum Moves to Group Together)',        difficulty: 'Medium', lcNum: null },
+      { slug: 'assign-mice-to-holes',        title: 'Assign Mice to Holes',                          difficulty: 'Easy',   lcNum: null },
+      { slug: 'max-array-sum-b-negations',   title: 'Maximum Array Sum After B Negations',           difficulty: 'Easy',   lcNum: 1005 },
+      { slug: 'another-coin-problem',        title: 'Another Coin Problem (Minimum Coins)',          difficulty: 'Easy',   lcNum: null },
+      { slug: 'product-of-3',               title: 'Maximum Product of Three Numbers',               difficulty: 'Easy',   lcNum: 628  },
+    ],
+  },
 }

@@ -7,6 +7,8 @@ import { genericsCheatsheet } from './generics'
 import { designPatternsCheatsheet } from './designpatterns'
 import { machineCodingCheatsheet } from './machinecoding'
 import { umlCheatsheet } from './uml'
+import { heapCheatsheet } from './heap'
+import { greedyCheatsheet } from './greedy'
 
 export const cheatsheets = {
   backtracking: backtrackingCheatsheet,
@@ -18,4 +20,6 @@ export const cheatsheets = {
   designpatterns: designPatternsCheatsheet,
   machinecoding: machineCodingCheatsheet,
   uml: umlCheatsheet,
+  heap: heapCheatsheet,
+  greedy: greedyCheatsheet,
 }
